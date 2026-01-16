@@ -1,6 +1,6 @@
 # Installation Guide
 
-RAD is designed as a **header-only** C++ library. This means you do not need to compile a shared library (`.so`) or link against it manually. You simply tell ROOT where the header files are, and ROOT's Cling interpreter compiles the code on the fly at runtime (JIT compilation).
+RAD is a **header-only** C++ library. This means you do not need to compile a shared library (`.so`) or link against it manually. You simply tell ROOT where the header files are, and ROOT's Cling interpreter compiles the code on the fly at runtime (JIT compilation).
 
 ## Prerequisites
 
@@ -9,13 +9,13 @@ RAD is designed as a **header-only** C++ library. This means you do not need to 
 
 ---
 
-## Method 1: Environment Variable (Recommended)
+## Standard Installation (Environment Variable)
 
 This is the fastest way to get started. You simply clone the repository and add the `rad/include` directory to your `ROOT_INCLUDE_PATH`.
 
 ### 1. Clone the Repository
 
-    git clone [https://github.com/dglazier/rad.git](https://github.com/dglazier/rad.git)
+    git clone https://github.com/dglazier/rad.git
     cd rad
 
 ### 2. Set the Environment Variable
@@ -40,25 +40,6 @@ To avoid running the export command every time, add the line from Step 2 to your
 
 ---
 
-## Method 2: CMake (For Developers)
-
-If you are integrating RAD into a larger CMake-based project, or if you want to run the unit tests, you can use the provided CMake configuration.
-
-### 1. Build and Install
-
-    mkdir build && cd build
-    cmake .. -DCMAKE_INSTALL_PREFIX=/path/to/install
-    make install
-
-### 2. Usage in External Project
-In your `CMakeLists.txt`:
-
-    find_package(RAD REQUIRED)
-    add_executable(MyAnalysis Analysis.C)
-    target_link_libraries(MyAnalysis PRIVATE rad::rad)
-
----
-
 ## Troubleshooting
 
 **"file not found" errors:**
@@ -69,4 +50,4 @@ In your `CMakeLists.txt`:
 * Ensure you are using a ROOT version that supports C++17. You can check this in ROOT:
 
     root [0] __cplusplus
-    // Should return 201703L or greater
+    // Should return 201703L or greater# Installation Guide
