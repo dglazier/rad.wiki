@@ -6,6 +6,10 @@
 * [[Installation Guide]] - Setting up `ROOT_INCLUDE_PATH`.
 * [[Quick Start Tutorial]] - Running the `Y(4260)` example macro.
 
+## 📖 Overview
+* [[Combitorials]] - Combitorial algorithm
+
+
 ## 📖 The Recipe Book
 
 ### Defining Particles
