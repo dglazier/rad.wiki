@@ -60,17 +60,3 @@ If you do not have full particle identification for your tracks, you can make as
 
 The engine is called directly within an RDataFrame `Define` node. 
 
-### Asymmetric Final States
-For topologies without indistinguishable identical particles, use `GenerateAllCombinations` and pass your candidate index columns as an initializer list:
-
-```cpp
-df.Define("Combinations", "rad::combinatorics::GenerateAllCombinations({ele_idx, prot_idx})");
-```
-
-### Symmetric Final States
-For topologies with indistinguishable particles, use `GenerateSymmetricCombinations`. Pass the columns as variadic arguments, followed by a final string defining the symmetry groups (0-indexed based on the order of your columns):
-
-```cpp
-// Example: pi0 -> gamma gamma (columns 0 and 1)
-df.Define("Combinations", "rad::combinatorics::GenerateSymmetricCombinations(gamma1_idx, gamma2_idx, {{0, 1}})");
-```
